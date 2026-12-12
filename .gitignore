@@ -1,0 +1,8 @@
+*.db
+legaltech.db
+doc_*.docx
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
