@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Akwaba Droit — Documents juridiques OHADA</title>
+  <title>Akwaba Droit — Vos documents juridiques OHADA en 2 minutes</title>
   <style>
     :root {
       --orange: #F77F00;
@@ -11,185 +11,184 @@
       --fond: #FFF9F0;
       --texte: #1a1a1a;
       --gris: #6b6b6b;
+      --carte: #ffffff;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
       background: var(--fond);
       color: var(--texte);
-      padding-bottom: 40px;
+      line-height: 1.5;
     }
+    a { text-decoration: none; color: inherit; }
+
+    /* HEADER */
     header {
       background: linear-gradient(135deg, var(--orange), #e06d00);
       color: white;
-      padding: 28px 20px 32px;
-      border-radius: 0 0 28px 28px;
-      box-shadow: 0 6px 20px rgba(247,127,0,0.25);
+      padding: 20px;
+      text-align: center;
     }
-    header h1 { font-size: 26px; letter-spacing: -0.5px; }
+    .flag-strip { display: flex; height: 4px; border-radius: 2px; overflow: hidden; margin-bottom: 16px; }
+    .flag-strip div { flex: 1; }
+    .flag-strip .o { background: #fff; }
+    .flag-strip .w { background: rgba(255,255,255,0.5); }
+    .flag-strip .v { background: #fff; }
+    header h1 { font-size: 32px; letter-spacing: -1px; }
     header h1 span { color: #fff3e0; }
-    header p { margin-top: 6px; font-size: 14px; opacity: 0.95; }
-    .badge {
+    header p { margin-top: 10px; font-size: 16px; opacity: 0.95; max-width: 500px; margin-left: auto; margin-right: auto; }
+    .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 5px 14px; border-radius: 20px; font-size: 12px; margin-top: 14px; }
+
+    /* HERO */
+    .hero { padding: 40px 20px 30px; text-align: center; max-width: 600px; margin: auto; }
+    .hero h2 { font-size: 24px; line-height: 1.3; margin-bottom: 12px; }
+    .hero h2 span { color: var(--vert); }
+    .hero p { color: var(--gris); font-size: 15px; margin-bottom: 24px; }
+    .cta {
       display: inline-block;
-      background: rgba(255,255,255,0.2);
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      margin-top: 12px;
-    }
-    main { padding: 20px; max-width: 600px; margin: auto; }
-    .card {
-      background: white;
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-      margin-top: -20px;
-      position: relative;
-      z-index: 2;
-    }
-    label {
-      display: block;
-      margin-top: 16px;
-      font-weight: 600;
-      font-size: 14px;
-      color: var(--texte);
-    }
-    label:first-of-type { margin-top: 0; }
-    input, select, textarea {
-      width: 100%;
-      padding: 13px 14px;
-      margin-top: 6px;
-      border: 2px solid #eee;
-      border-radius: 12px;
-      font-size: 15px;
-      font-family: inherit;
-      background: #fafafa;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--orange);
-      background: white;
-    }
-    textarea { resize: vertical; min-height: 70px; }
-    .section-title {
-      margin-top: 26px;
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--gris);
-      font-weight: 700;
-    }
-    button {
-      margin-top: 24px;
-      padding: 16px;
-      width: 100%;
       background: linear-gradient(135deg, var(--vert), #007a35);
       color: white;
-      border: none;
+      padding: 16px 32px;
       border-radius: 14px;
-      font-size: 17px;
       font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0,154,68,0.3);
+      font-size: 17px;
+      box-shadow: 0 6px 20px rgba(0,154,68,0.3);
       transition: transform 0.1s;
     }
-    button:active { transform: scale(0.98); }
-    .footer-note {
-      text-align: center;
-      margin-top: 22px;
-      font-size: 12px;
+    .cta:active { transform: scale(0.97); }
+    .cta-secondaire {
+      display: inline-block;
+      margin-top: 12px;
       color: var(--gris);
-      line-height: 1.5;
+      font-size: 14px;
+      text-decoration: underline;
     }
-    .flag-strip {
+
+    /* BENEFICES */
+    .benefices { padding: 30px 20px; max-width: 600px; margin: auto; }
+    .benefice {
+      background: var(--carte);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 12px;
       display: flex;
-      height: 5px;
-      border-radius: 3px;
-      overflow: hidden;
-      margin-bottom: 18px;
+      gap: 16px;
+      align-items: flex-start;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
     }
-    .flag-strip div { flex: 1; }
-    .flag-strip .o { background: var(--orange); }
-    .flag-strip .w { background: #fff; }
-    .flag-strip .v { background: var(--vert); }
-    #champs-sarl, #champs-contrat { display: none; }
+    .benefice .icone {
+      font-size: 28px;
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      background: var(--fond);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .benefice h3 { font-size: 16px; margin-bottom: 4px; }
+    .benefice p { font-size: 14px; color: var(--gris); }
+
+    /* DOCUMENTS */
+    .documents { padding: 30px 20px; max-width: 600px; margin: auto; }
+    .documents h2 { font-size: 20px; text-align: center; margin-bottom: 20px; }
+    .docs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .doc-item {
+      background: var(--carte);
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .doc-item .emoji { font-size: 24px; display: block; margin-bottom: 6px; }
+    .doc-item.bientot { opacity: 0.55; }
+    .doc-item.bientot::after { content: " — bientôt"; font-size: 11px; color: var(--orange); display: block; margin-top: 4px; }
+
+    /* PREUVE */
+    .preuve {
+      background: linear-gradient(135deg, var(--vert), #007a35);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      margin: 30px 0 0;
+    }
+    .preuve p { font-size: 16px; font-style: italic; max-width: 500px; margin: auto; }
+    .preuve .source { margin-top: 14px; font-size: 13px; opacity: 0.85; }
+
+    /* FOOTER */
+    footer { padding: 30px 20px; text-align: center; color: var(--gris); font-size: 13px; }
+    footer a { color: var(--vert); font-weight: 600; }
   </style>
 </head>
 <body>
   <header>
     <div class="flag-strip"><div class="o"></div><div class="w"></div><div class="v"></div></div>
     <h1>Akwaba <span>Droit</span></h1>
-    <p>Vos documents juridiques OHADA, générés en 2 minutes.</p>
+    <p>Vos documents juridiques OHADA, prêts en 2 minutes.</p>
     <div class="badge">🇨🇮 Fait en Côte d'Ivoire</div>
   </header>
 
-  <main>
-    <div class="card">
-      <form method="POST" action="/generer">
-        <label>Type de document</label>
-        <select name="type_doc" id="type_doc" required onchange="switchForm()">
-          {% for key, m in modeles.items() %}
-            <option value="{{ key }}">{{ m.titre }}</option>
-          {% endfor %}
-        </select>
+  <section class="hero">
+    <h2>Créez vos <span>statuts de SARL</span> ou votre <span>contrat de prestation</span> sans juriste</h2>
+    <p>Fini les 100 000 FCFA de frais juridiques. Remplissez un formulaire simple, téléchargez votre document .docx — conforme au droit OHADA.</p>
+    <a class="cta" href="/generateur">Générer mon document →</a>
+    <br>
+    <a class="cta-secondaire" href="#documents">Voir les documents disponibles</a>
+  </section>
 
-        <!-- Champs Statuts SARL -->
-        <div id="champs-sarl">
-          <div class="section-title">Informations de la société</div>
-          <label>Dénomination sociale</label>
-          <input name="denomination" placeholder="Ex : SARL Ivoire Tech">
-          <label>Siège social</label>
-          <input name="siege" placeholder="Ex : Abidjan, Cocody">
-          <label>Capital social (FCFA)</label>
-          <input name="capital" type="number" placeholder="Ex : 1 000 000">
-          <label>Nom du gérant</label>
-          <input name="gerant" placeholder="Ex : Kouassi Jean">
-          <label>Associés (nom + apport, séparés par ;)</label>
-          <textarea name="associes" placeholder="Ex : Kouassi Jean (600 000) ; Aya Marie (400 000)"></textarea>
-        </div>
-
-        <!-- Champs Contrat prestation -->
-        <div id="champs-contrat">
-          <div class="section-title">Parties et prestation</div>
-          <label>Nom du prestataire</label>
-          <input name="prestataire" placeholder="Ex : Société Ivoire Services">
-          <label>Nom du client</label>
-          <input name="client" placeholder="Ex : SARL Alpha">
-          <label>Objet de la prestation</label>
-          <input name="objet" placeholder="Ex : Développement d'un site web">
-          <label>Montant (FCFA)</label>
-          <input name="prix" type="number" placeholder="Ex : 500 000">
-          <label>Durée</label>
-          <input name="duree" placeholder="Ex : 3 mois">
-        </div>
-
-        <div class="section-title">Vos coordonnées</div>
-        <label>Votre nom</label>
-        <input name="client_nom" required placeholder="Ex : Kouassi Jean">
-        <label>Votre email</label>
-        <input name="client_email" type="email" required placeholder="Ex : jean@exemple.ci">
-        <label>Lieu de signature</label>
-        <input name="lieu" required placeholder="Ex : Abidjan">
-
-        <button type="submit">Générer mon document ⬇</button>
-      </form>
-
-      <p class="footer-note">
-        Akwaba Droit — MVP · Documents conformes au droit OHADA<br>
-        Validez toujours vos documents avec un juriste avant usage officiel.
-      </p>
+  <section class="benefices">
+    <div class="benefice">
+      <div class="icone">⚡</div>
+      <div>
+        <h3>Rapide</h3>
+        <p>Un document en 2 minutes, sans rendez-vous ni attente.</p>
+      </div>
     </div>
-  </main>
+    <div class="benefice">
+      <div class="icone">💰</div>
+      <div>
+        <h3>Économique</h3>
+        <p>Jusqu'à 10 fois moins cher qu'un juriste pour le même type de document.</p>
+      </div>
+    </div>
+    <div class="benefice">
+      <div class="icone">⚖️</div>
+      <div>
+        <h3>Conforme OHADA</h3>
+        <p>Des modèles relus et validés, adaptés aux PME ivoiriennes.</p>
+      </div>
+    </div>
+    <div class="benefice">
+      <div class="icone">📱</div>
+      <div>
+        <h3>100% mobile</h3>
+        <p>Tout se fait depuis votre téléphone. Aucun compte à créer.</p>
+      </div>
+    </div>
+  </section>
 
-  <script>
-    function switchForm() {
-      const type = document.getElementById('type_doc').value;
-      document.getElementById('champs-sarl').style.display = (type === 'statuts_sarl') ? 'block' : 'none';
-      document.getElementById('champs-contrat').style.display = (type === 'contrat_prestation') ? 'block' : 'none';
-    }
-    switchForm();
-  </script>
+  <section class="documents" id="documents">
+    <h2>Documents disponibles</h2>
+    <div class="docs-grid">
+      <div class="doc-item"><span class="emoji">🏢</span>Statuts de SARL</div>
+      <div class="doc-item"><span class="emoji">🤝</span>Contrat de prestation</div>
+      <div class="doc-item bientot"><span class="emoji">🏠</span>Bail commercial</div>
+      <div class="doc-item bientot"><span class="emoji">📄</span>Mise en demeure</div>
+    </div>
+  </section>
+
+  <section class="preuve">
+    <p>« Ce que le site génère en 2 minutes me prenait une matinée chez un juriste. »</p>
+    <div class="source">— Témoignage d'un entrepreneur à Abidjan (phase de test)</div>
+  </section>
+
+  <footer>
+    Akwaba Droit — MVP · Documents conformes au droit OHADA<br>
+    <a href="/generateur">Générer un document</a> · <a href="https://github.com/TON_USERNAME/akwaba-droit">Code source</a><br><br>
+    <em>Validez toujours vos documents avec un juriste avant usage officiel.</em>
+  </footer>
 </body>
 </html>

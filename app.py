@@ -72,6 +72,8 @@ MODELES = {
 Entre les soussignes :
 {associes}
 
+Il a été constitué une société à responsabilité limitée aux conditions suivantes :
+
 ARTICLE 1 - DENOMINATION
 La societe a pour denomination : {denomination}
 
@@ -118,8 +120,12 @@ Fait a {lieu}, le {date}
 }
 
 @app.route("/")
-def index():
-    return render_template("index.html", modeles=MODELES)
+def accueil():
+    return render_template("index.html")
+
+@app.route("/generateur")
+def generateur():
+    return render_template("generateur.html", modeles=MODELES)
 
 @app.route("/generer", methods=["POST"])
 def generer():
@@ -127,9 +133,13 @@ def generer():
     modele = MODELES[type_doc]
     champs = {}
     for key, label in modele["champs"]:
-        champs[key] = request.form.get(key, "")
-    champs["lieu"] = request.form.get("lieu", "")
+        champs[key] = request.form.get(key, "").strip()
+        if not champs[key]:
+            return f"Le champ '{label}' est obligatoire.", 400
+    champs["lieu"] = request.form.get("lieu", "").strip()
     champs["date"] = datetime.now().strftime("%d/%m/%Y")
+    if not champs["lieu"]:
+        return "Le champ 'Lieu de signature' est obligatoire.", 400
     contenu = modele["template"].format(**champs)
     conn = sqlite3.connect(DB)
     c = conn.cursor()
